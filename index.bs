@@ -794,7 +794,7 @@ The {{HID/requestDevice()}} method steps are:
             chosen device, then set |device|.{{HIDDevice/[[state]]}} to
             `"closed"` and [=list/append=] |device| to |devices|.
     1.  [=Queue a global task=] on the [=relevant global object=] of
-        |device| using the [=HID device task source=] to [=resolve=]
+        [=this=] using the [=HID device task source=] to [=resolve=]
         |promise| with |devices|.
 1.  Return |promise|.
 
@@ -1160,7 +1160,7 @@ following steps:
     [=uses report IDs=], the [=byte sequence=] MUST NOT include the report
     ID byte.
 1.  [=Queue a global task=] on the [=relevant global object=] of
-    [=this=] using the [=HID device task source=] to [=fire an event=]
+    |device| using the [=HID device task source=] to [=fire an event=]
     named {{inputreport}} at |device| using {{HIDInputReportEvent}} with
     its {{HIDInputReportEvent/device}} attribute initialized to |device|,
     its {{HIDInputReportEvent/reportId}} attribute initialized to
