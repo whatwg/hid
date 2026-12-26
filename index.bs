@@ -1181,10 +1181,15 @@ The {{HIDDevice/open()}} method steps are:
 1.  Set [=this=].{{HIDDevice/[[state]]}} to `"opening"`.
 1.  Perform the following steps [=in parallel=]:
     1.  Invoke the operating system to open the HID device.
-    1.  If this fails for any reason, [=queue a global task=] on the
-        [=relevant global object=] of [=this=] using the [=HID device
-        task source=] to [=reject=] |promise| with a "{{NetworkError}}"
-        {{DOMException}} and abort these steps.
+    1.  If this fails for any reason:
+        1.  [=Queue a global task=] on the [=relevant global object=] of
+            [=this=] using the [=HID device task source=] to run the
+            following steps:
+            1.  If [=this=].{{HIDDevice/[[state]]}} is `"opening"`, set
+                [=this=].{{HIDDevice/[[state]]}} to `"closed"`.
+            1.  [=Reject=] |promise| with a "{{NetworkError}}"
+                {{DOMException}}.
+        1.  Abort these parallel steps.
     1.  Set [=this=].{{HIDDevice/[[state]]}} to `"opened"`.
     1.  [=Queue a global task=] on the [=relevant global object=] of
         [=this=] using the [=HID device task source=] to [=resolve=]
