@@ -582,6 +582,7 @@ field=]. Each item also has a tag that identifies its type.
             |localState|[`"stringMinimum"`] to |value|.
         1.  If |item| has the [=String Maximum tag=], then set
             |localState|[`"stringMaximum"`] to |value|.
+1.  Return |collections|.
 
 </div>
 
