@@ -665,15 +665,11 @@ item</dfn> with <var ignore>item</var>, |localState|, |globalState|, |usages|, a
 
 <div algorithm="HID interface unavailable">
 When a [=HID interface=] becomes unavailable on the system, run the
-following steps:
+following steps for each {{HID}} object |hid| whose
+{{HID/[[devices]]}} contains a {{HIDDevice}} representing the interface:
 
 1.  Let |device| be the {{HIDDevice}} in
     |hid|.{{HID/[[devices]]}} representing the interface.
-1.  Let |hid| be the result of calling |device|'s [=relevant global
-    object=]'s {{Navigator}} object's {{Navigator/hid}} getter if |device|'s
-    [=relevant global object=] is a {{Window}} object, otherwise be the
-    result of calling |device|'s [=relevant global object=]'s {{WorkerNavigator}}
-    object's {{WorkerNavigator/hid}} getter.
 1.  [=list/Remove=] |device| from |hid|.{{HID/[[devices]]}}.
 1.  If the user has allowed the site to access |device| as the result
     of a previous call to {{HID/requestDevice()}}, then [=queue a global
