@@ -592,6 +592,8 @@ item</dfn> with <var ignore>item</var>, |localState|, |globalState|, |usages|, a
 
 1.  Let |reportItem| be a [=new=] {{HIDReportItem}}
     dictionary.
+1.  Set |reportItem|["{{HIDReportItem/strings}}"] to an empty
+    [=sequence=] of {{DOMString}}.
 1.  Let |value| be the [=item data field=] interpreted as
     an `unsigned long`.
 1.  Let |bitfield| be a [=list=] of `boolean` values representing each
