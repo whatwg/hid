@@ -1152,7 +1152,7 @@ described in the following table:
 When an input report is received from a |device|, run the
 following steps:
 
-1.  If the input report is a [=blocked report=], abort these steps.
+1.  If the input report is a [=blocked report=] for |device|, abort these steps.
 1.  Let |reportId| be the report ID for this report, or 0 if the
     [=HID interface=] does not [=use report IDs=].
 1.  Let |data| be a {{DataView}} created over the [=byte
@@ -1303,8 +1303,8 @@ The {{HIDDevice/sendReport()}} method steps are:
 1.  [=list/Append=] |promise| to
     [=this=].{{HIDDevice/[[pendingSendReportPromises]]}}.
 1.  Perform the following steps [=in parallel=]:
-    1.  If this report is a [=blocked report=], [=queue a global
-        task=] on the [=relevant global object=] of [=this=] using the
+    1.  If this report is a [=blocked report=] for [=this=], [=queue a
+        global task=] on the [=relevant global object=] of [=this=] using the
         [=HID device task source=] to [=reject=] |promise| with a
         "{{NotAllowedError}}" {{DOMException}} and abort these steps.
     1.  Invoke the operating system to send an output report with the
@@ -1346,8 +1346,8 @@ The {{HIDDevice/sendFeatureReport()}} method steps are:
 1.  [=list/Append=] |promise| to
     [=this=].{{HIDDevice/[[pendingSendFeatureReportPromises]]}}.
 1.  Perform the following steps [=in parallel=]:
-    1.  If this report is a [=blocked report=], [=queue a global
-        task=] on the [=relevant global object=] of [=this=] using the
+    1.  If this report is a [=blocked report=] for [=this=], [=queue a
+        global task=] on the [=relevant global object=] of [=this=] using the
         [=HID device task source=] to [=reject=] |promise| with a
         "{{NotAllowedError}}" {{DOMException}} and abort these steps.
     1.  Invoke the operating system to send a feature report with the
@@ -1389,8 +1389,8 @@ The {{HIDDevice/receiveFeatureReport()}} method steps are:
 1.  [=list/Append=] |promise| to
     [=this=].{{HIDDevice/[[pendingReceiveFeatureReportPromises]]}}.
 1.  Perform the following steps [=in parallel=]:
-    1.  If this report is a [=blocked report=], [=queue a global
-        task=] on the [=relevant global object=] of [=this=] using the
+    1.  If this report is a [=blocked report=] for [=this=], [=queue a
+        global task=] on the [=relevant global object=] of [=this=] using the
         [=HID device task source=] to [=reject=] |promise| with a
         "{{NotAllowedError}}" {{DOMException}} and abort these steps.
     1.  Let |data| be a {{DataView}} created over the [=byte
@@ -2077,19 +2077,19 @@ at <a href=
 "https://hid.spec.whatwg.org/blocklist.txt">https://hid.spec.whatwg.org/blocklist.txt</a>
 
 <div algorithm="blocked report">
-A report is a <dfn>blocked report</dfn> if the following steps return
-`true`:
+A report is a <dfn>blocked report</dfn> for a {{HIDDevice}} |device| if
+the following steps return `true`:
 
 1.  [=list/For each=] |rule| of the [=HID blocklist=]:
-    1.  If the report is [=blocked by a blocklist rule=] |rule| then
-        return `true`.
+    1.  If the report is [=blocked by a blocklist rule=] |rule| for
+        |device|, then return `true`.
 1.  Return `false`.
 
 </div>
 
 <div algorithm="blocked by a blocklist rule">
-A report is <dfn>blocked by a blocklist rule</dfn> |rule| if the
-following steps return `true`:
+A report is <dfn>blocked by a blocklist rule</dfn> |rule| for a
+{{HIDDevice}} |device| if the following steps return `true`:
 
 1.  Let |reportId| be the report ID of the report, or 0 if the
     [=HID interface=] does not [=use report IDs=].
@@ -2108,7 +2108,7 @@ following steps return `true`:
     |reportType|, return `false`.
 1.  If |rule| contains `"usagePage"` and |rule|[`"usagePage"`] is not
     |collection|["{{HIDCollectionInfo/usagePage}}"], return `false`.
-1.  If |rule| contains `"usage"` and |rule|.[`"usage"`] is not
+1.  If |rule| contains `"usage"` and |rule|[`"usage"`] is not
     |collection|["{{HIDCollectionInfo/usage}}"], return `false`.
 1.  Return `true`.
 
