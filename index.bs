@@ -1861,7 +1861,7 @@ dictionary HIDReportItem {
   <dt><dfn>logicalMaximum</dfn> member</dt>
   <dd>
     The maximum extent of this item in logical units. This is the maximum
-    value that a variable or array item wll report.
+    value that a variable or array item will report.
   </dd>
   <dt><dfn>physicalMinimum</dfn> member</dt>
   <dd>
